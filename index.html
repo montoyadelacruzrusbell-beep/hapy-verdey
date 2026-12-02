@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#35134e">
+  <title>Una invitación especial</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --plum: #35134e;
+      --purple: #70418d;
+      --lilac: #c8a9d8;
+      --rose: #d78aad;
+      --blush: #f7dce8;
+      --cream: #fff6e8;
+      --ink: #3d2847;
+      --gold: #d3aa69;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .intro {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--ink);
+      text-align: center;
+      background: var(--cream);
+      transition: clip-path 1.8s cubic-bezier(.76, 0, .22, 1), visibility 0s 1.8s;
+      clip-path: circle(150% at 50% 50%);
+    }
+
+    .intro::before {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(88vw, 700px);
+      height: min(58vh, 540px);
+      content: "";
+      background:
+        radial-gradient(ellipse at 38% 32%, rgba(238, 144, 171, .58), transparent 58%),
+        radial-gradient(ellipse at 65% 38%, rgba(242, 163, 183, .6), transparent 58%),
+        radial-gradient(ellipse at 50% 67%, rgba(231, 126, 164, .48), transparent 58%),
+        radial-gradient(ellipse at 72% 70%, rgba(246, 195, 190, .62), transparent 53%);
+      border-radius: 48% 52% 45% 55% / 52% 43% 57% 48%;
+      filter: blur(15px);
+      transform: translate(-50%, -50%) rotate(-7deg);
+      animation: blush-breathe 8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .intro::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background:
+        radial-gradient(circle at 70% 30%, rgba(211, 170, 105, .75) 0 1px, transparent 2px),
+        radial-gradient(circle at 77% 42%, rgba(211, 170, 105, .7) 0 1px, transparent 2px),
+        radial-gradient(circle at 74% 66%, rgba(211, 170, 105, .65) 0 1px, transparent 2px),
+        radial-gradient(circle at 25% 69%, rgba(211, 170, 105, .68) 0 1px, transparent 2px),
+        radial-gradient(circle at 20% 39%, rgba(211, 170, 105, .58) 0 1px, transparent 2px);
+      pointer-events: none;
+    }
+
+    .intro-floral {
+      position: absolute;
+      z-index: 0;
+      top: 0;
+      width: clamp(42px, 12vw, 132px);
+      height: 100%;
+      opacity: .8;
+      pointer-events: none;
+    }
+
+    .intro-floral-left {
+      left: 0;
+    }
+
+    .intro-floral-right {
+      right: 0;
+      transform: scaleX(-1);
+    }
+
+    .intro-botanical {
+      position: absolute;
+      z-index: 0;
+      width: clamp(120px, 35vw, 420px);
+      height: auto;
+      opacity: .8;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      animation: flower-drift 7s ease-in-out infinite;
+    }
+
+    .intro-botanical-left {
+      top: 0;
+      left: 0;
+    }
+
+    .intro-botanical-right {
+      right: 0;
+      bottom: 0;
+      transform: rotate(180deg);
+      animation-delay: -3.2s;
+    }
+
+    .intro.is-opening {
+      visibility: hidden;
+      clip-path: circle(0 at 50% 50%);
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 900px;
+      padding: 2rem clamp(1.25rem, 5vw, 4rem);
+      animation: appear 1.2s both;
+    }
+
+    .intro-bow {
+      display: block;
+      width: clamp(190px, 58vw, 430px);
+      height: auto;
+      margin: 0 auto .45rem;
+      filter: drop-shadow(0 5px 6px rgba(134, 54, 86, .12));
+      transform-origin: 50% 35%;
+      animation: bow-sway 4.5s ease-in-out infinite;
+    }
+
+    .intro-kicker,
+    .eyebrow {
+      font-family: Arial, sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .intro-kicker {
+      margin: 0;
+      color: #393632;
+      font-size: clamp(.72rem, 1.5vw, .9rem);
+      letter-spacing: .42em;
+    }
+
+    .intro-divider {
+      display: flex;
+      width: min(78vw, 570px);
+      align-items: center;
+      justify-content: center;
+      margin: .55rem auto;
+      color: #292724;
+    }
+
+    .intro-divider::before,
+    .intro-divider::after {
+      height: 1px;
+      flex: 1;
+      content: "";
+      background: linear-gradient(90deg, transparent, rgba(41, 39, 36, .72));
+    }
+
+    .intro-divider::after {
+      background: linear-gradient(90deg, rgba(41, 39, 36, .72), transparent);
+    }
+
+    .intro-divider span {
+      margin: 0 .7rem;
+      font-size: 1.55rem;
+      line-height: 1;
+      animation: star-pulse 2.8s ease-in-out infinite;
+    }
+
+    .intro h1 {
+      margin: .9rem 0 .15rem;
+      color: #292724;
+      font-size: clamp(3rem, 10.5vw, 7.2rem);
+      font-weight: 700;
+      letter-spacing: -.045em;
+      line-height: .86;
+    }
+
+    .intro-signature {
+      position: relative;
+      width: min(100%, 680px);
+      margin: .05rem auto 1.15rem;
+      padding-bottom: clamp(28px, 5vw, 52px);
+    }
+
+    .intro-name {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: #21191c;
+      font-family: "Segoe Script", "Brush Script MT", "Lucida Handwriting", cursive;
+      font-size: clamp(4.3rem, 13vw, 8rem);
+      font-style: italic;
+      line-height: .95;
+    }
+
+    .intro-name span {
+      display: inline-block;
+      margin-left: .1em;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .48em;
+      font-style: normal;
+      vertical-align: top;
+    }
+
+    .name-flourish {
+      position: absolute;
+      z-index: 0;
+      bottom: 0;
+      left: 50%;
+      width: min(95%, 620px);
+      height: clamp(42px, 8vw, 74px);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .intro-sparkle {
+      position: absolute;
+      z-index: 1;
+      color: #a63e68;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      pointer-events: none;
+      animation: sparkle-twinkle 2.8s ease-in-out infinite;
+    }
+
+    .intro-sparkle-one {
+      top: 20%;
+      left: 17%;
+    }
+
+    .intro-sparkle-two {
+      top: 31%;
+      right: 11%;
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      animation-delay: .9s;
+    }
+
+    .intro-sparkle-three {
+      right: 17%;
+      bottom: 16%;
+      animation-delay: 1.7s;
+    }
+
+    .intro-button {
+      min-width: clamp(235px, 52vw, 380px);
+      padding: .95rem 2rem;
+      color: var(--cream);
+      background: #292724;
+      border: 1px solid #292724;
+      border-radius: 99px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      font-size: 1.02rem;
+      transition: color .2s, background .2s, transform .2s;
+    }
+
+    .intro-button-mark {
+      color: var(--lilac);
+      font-size: 2rem;
+    }
+
+    .intro-icon-button {
+      display: grid;
+      width: 76px;
+      min-width: 0;
+      height: 76px;
+      margin: 0 auto;
+      padding: 0;
+      place-items: center;
+      border-radius: 50%;
+    }
+
+    .intro-button:hover {
+      color: #292724;
+      background: transparent;
+      transform: translateY(-2px);
+    }
+
+    .page {
+      min-height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 0, rgba(200, 169, 216, .3), transparent 46%),
+        radial-gradient(ellipse at 75% 38%, rgba(247, 220, 232, .68), transparent 35%),
+        var(--cream);
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 100svh;
+      place-items: center;
+      padding: 5rem 1.5rem;
+      text-align: center;
+      transition: min-height .8s ease, padding .8s ease;
+    }
+
+    .hero.is-letter-open {
+      min-height: 0;
+      padding: 1.75rem 1.5rem 0;
+    }
+
+    .hero.is-letter-open h2 {
+      margin-bottom: .2rem;
+    }
+
+    .hero.is-letter-open .flower-left,
+    .hero.is-letter-open .flower-right {
+      top: 8%;
+      width: clamp(30px, 8vw, 72px);
+      opacity: .62;
+    }
+
+    .hero.is-letter-open .flower-small {
+      display: none;
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      width: min(72vw, 600px);
+      aspect-ratio: 1;
+      content: "";
+      border: 1px solid rgba(181, 111, 157, .2);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      width: min(88vw, 740px);
+      border-color: rgba(181, 111, 157, .12);
+    }
+
+    .flower {
+      position: absolute;
+      z-index: 0;
+      width: clamp(78px, 12vw, 138px);
+      height: auto;
+      image-rendering: pixelated;
+      mix-blend-mode: multiply;
+      opacity: .9;
+      pointer-events: none;
+      animation: flower-drift 5.4s ease-in-out infinite;
+    }
+
+    .flower-left {
+      top: 43%;
+      left: clamp(1rem, 7vw, 7rem);
+      transform: rotate(-13deg);
+    }
+
+    .flower-right {
+      top: 52%;
+      right: clamp(1rem, 7vw, 7rem);
+      transform: scaleX(-1) rotate(-10deg);
+      animation-delay: -2.3s;
+    }
+
+    .flower-small {
+      top: 16%;
+      right: 20%;
+      width: clamp(54px, 8vw, 90px);
+      transform: rotate(12deg);
+      opacity: .75;
+      animation-delay: -3.4s;
+    }
+
+    .pixel-heart {
+      position: absolute;
+      z-index: 0;
+      width: clamp(24px, 4vw, 42px);
+      height: auto;
+      image-rendering: pixelated;
+      filter: drop-shadow(2px 3px 0 rgba(112, 65, 141, .1));
+      pointer-events: none;
+      animation: heart-drift 4.2s ease-in-out infinite;
+    }
+
+    .heart-left {
+      top: 24%;
+      left: 8%;
+      transform: rotate(-12deg);
+    }
+
+    .heart-right {
+      right: 9%;
+      bottom: 21%;
+      width: clamp(20px, 3vw, 34px);
+      transform: rotate(12deg);
+      animation-delay: -2s;
+    }
+
+    .heart-top {
+      top: 19%;
+      right: 29%;
+      width: clamp(17px, 2.5vw, 27px);
+      transform: rotate(8deg);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+    }
+
+    .eyebrow {
+      color: var(--purple);
+    }
+
+    .hero h2 {
+      margin: 1rem 0 .7rem;
+      color: var(--plum);
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      font-weight: 400;
+      line-height: .95;
+    }
+
+    .letter-wrap {
+      position: relative;
+      width: min(270px, 76vw);
+      height: 190px;
+      margin: 3.2rem auto 0;
+      perspective: 900px;
+      animation: float 3.5s ease-in-out infinite;
+      transition: height .45s ease .75s, margin-top .45s ease .75s;
+    }
+
+    .letter {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 1.2rem;
+      overflow: hidden;
+      color: var(--cream);
+      background: linear-gradient(145deg, #a86891, #583170);
+      border: 1px solid rgba(255, 246, 232, .65);
+      border-radius: 5px;
+      box-shadow: 0 18px 40px rgba(53, 19, 78, .23);
+      cursor: pointer;
+      transition: transform .75s cubic-bezier(.2, .8, .2, 1), opacity .55s;
+    }
+
+    .letter::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(145deg, transparent 49.7%, rgba(255, 246, 232, .12) 50%, transparent 50.4%);
+      pointer-events: none;
+    }
+
+    .letter-content {
+      position: relative;
+      text-align: center;
+    }
+
+    .letter-content .seal {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      margin: 0 auto .8rem;
+      place-items: center;
+      color: var(--plum);
+      background: var(--gold);
+      border-radius: 50%;
+      font-size: 1.2rem;
+    }
+
+    .letter-content strong {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 400;
+    }
+
+    .letter-content small {
+      display: block;
+      margin-top: .45rem;
+      color: #eadcf0;
+      font-family: Arial, sans-serif;
+      font-size: .74rem;
+      letter-spacing: .08em;
+    }
+
+    .letter:hover {
+      transform: translateY(-8px) rotate(-1deg);
+    }
+
+    .letter-wrap.is-open {
+      animation: none;
+      height: 0;
+      margin-top: 0;
+    }
+
+    .letter-wrap.is-open .letter {
+      opacity: 0;
+      transform: translateY(65px) rotateX(-80deg) scale(.8);
+      pointer-events: none;
+    }
+
+    .letter-hint {
+      margin: 1.3rem 0 0;
+      color: #806b87;
+      font-family: Arial, sans-serif;
+      font-size: .78rem;
+      letter-spacing: .08em;
+    }
+
+    .inside {
+      display: none;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 6rem;
+      animation: appear .8s both;
+    }
+
+    .inside.is-visible {
+      display: block;
+    }
+
+    .hero.is-letter-open + .inside {
+      padding-top: .25rem;
+    }
+
+    .letter-paper-stack {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto 5.5rem;
+    }
+
+    .letter-paper-stack::before {
+      position: absolute;
+      z-index: 0;
+      inset: 10px -14px -16px 10px;
+      content: "";
+      background: #fffaf3;
+      border: 1px solid rgba(181, 111, 157, .28);
+      box-shadow: 0 12px 30px rgba(93, 48, 82, .08);
+      transform: rotate(1deg);
+    }
+
+    .message-card {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto 5.5rem;
+      padding: clamp(2rem, 6vw, 4.5rem);
+      text-align: center;
+      background: rgba(255, 253, 251, .72);
+      border: 1px solid rgba(181, 111, 157, .24);
+      box-shadow: 0 20px 60px rgba(93, 48, 82, .09);
+    }
+
+    .message-card::before {
+      position: absolute;
+      inset: 9px;
+      content: "";
+      border: 1px solid rgba(215, 138, 173, .45);
+      pointer-events: none;
+    }
+
+    .message-card::after {
+      position: absolute;
+      bottom: 1.1rem;
+      left: calc(50% - 9px);
+      width: 18px;
+      height: 17px;
+      content: "";
+      background: url("assets/pixel-heart.svg") center / contain no-repeat;
+      image-rendering: pixelated;
+      pointer-events: none;
+    }
+
+    .message-card h3 {
+      color: var(--plum);
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 400;
+      margin: 1rem 0;
+    }
+
+    .message-card p {
+      max-width: 520px;
+      margin: .8rem auto;
+      color: #6b5871;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .message-card .signature {
+      margin-top: 1.7rem;
+      color: var(--purple);
+      font-style: italic;
+    }
+
+    .personal-letter {
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding-bottom: 4rem;
+      text-align: left;
+    }
+
+    .letter-botanical {
+      position: absolute;
+      z-index: 0;
+      width: clamp(120px, 21vw, 200px);
+      height: auto;
+      opacity: .4;
+      mix-blend-mode: multiply;
+      filter: brightness(1.15) saturate(.9);
+      pointer-events: none;
+      animation: flower-drift 8s ease-in-out infinite;
+    }
+
+    .letter-botanical-top {
+      top: 0;
+      left: 0;
+    }
+
+    .letter-botanical-bottom {
+      right: 0;
+      bottom: 0;
+      transform: rotate(180deg);
+      animation-delay: -4s;
+    }
+
+    .letter-mascot {
+      position: absolute;
+      z-index: 0;
+      width: clamp(38px, 5.5vw, 56px);
+      height: auto;
+      image-rendering: pixelated;
+      pointer-events: none;
+      animation: flower-drift 6.5s ease-in-out infinite;
+    }
+
+    .mascot-two {
+      top: 14%;
+      right: clamp(-64px, -6vw, -16px);
+      width: clamp(32px, 4.8vw, 48px);
+      transform: rotate(5deg);
+      animation-delay: -2.2s;
+    }
+
+    .mascot-three {
+      top: 43%;
+      right: clamp(-64px, -6vw, -16px);
+      width: clamp(34px, 5vw, 52px);
+      transform: rotate(-4deg);
+      animation-delay: -3.2s;
+    }
+
+    .mascot-five {
+      top: 73%;
+      right: clamp(-64px, -6vw, -16px);
+      width: clamp(30px, 4.6vw, 46px);
+      transform: rotate(-5deg);
+      animation-delay: -1.6s;
+    }
+
+    .mascot-six {
+      top: 91%;
+      right: clamp(-64px, -6vw, -16px);
+      width: clamp(32px, 4.7vw, 50px);
+      transform: rotate(4deg);
+      animation-delay: -1s;
+    }
+
+    .mascot-seven,
+    .mascot-eight,
+    .mascot-nine,
+    .mascot-ten {
+      left: clamp(-64px, -6vw, -16px);
+      width: clamp(30px, 4.4vw, 44px);
+    }
+
+    .mascot-seven {
+      top: 3%;
+      transform: rotate(-5deg);
+      animation-delay: -2.6s;
+    }
+
+    .mascot-eight {
+      top: 24%;
+      transform: rotate(4deg);
+      animation-delay: -1.4s;
+    }
+
+    .mascot-nine {
+      top: 56%;
+      transform: rotate(-3deg);
+      animation-delay: -3.8s;
+    }
+
+    .mascot-ten {
+      top: 82%;
+      transform: rotate(5deg);
+      animation-delay: -2s;
+    }
+
+    .mascot-eleven,
+    .mascot-twelve,
+    .mascot-thirteen,
+    .mascot-fourteen,
+    .mascot-fifteen,
+    .mascot-sixteen,
+    .mascot-seventeen,
+    .mascot-eighteen {
+      width: clamp(26px, 3.8vw, 36px);
+    }
+
+    .mascot-eleven {
+      top: 8%;
+      right: clamp(-64px, -6vw, -16px);
+      transform: rotate(4deg);
+      animation-delay: -1.8s;
+    }
+
+    .mascot-twelve {
+      top: 20%;
+      left: clamp(-64px, -6vw, -16px);
+      transform: rotate(-3deg);
+      animation-delay: -3.4s;
+    }
+
+    .mascot-thirteen {
+      top: 32%;
+      right: clamp(-64px, -6vw, -16px);
+      transform: rotate(-5deg);
+      animation-delay: -2.4s;
+    }
+
+    .mascot-fourteen {
+      top: 50%;
+      right: clamp(-64px, -6vw, -16px);
+      transform: rotate(3deg);
+      animation-delay: -4.2s;
+    }
+
+    .mascot-fifteen {
+      top: 62%;
+      right: clamp(-64px, -6vw, -16px);
+      transform: rotate(-4deg);
+      animation-delay: -1.2s;
+    }
+
+    .mascot-sixteen {
+      top: 78%;
+      left: clamp(-64px, -6vw, -16px);
+      transform: rotate(5deg);
+      animation-delay: -3s;
+    }
+
+    .mascot-seventeen {
+      top: 87%;
+      right: clamp(-64px, -6vw, -16px);
+      transform: rotate(2deg);
+      animation-delay: -2.8s;
+    }
+
+    .mascot-eighteen {
+      top: 96%;
+      left: clamp(-64px, -6vw, -16px);
+      transform: rotate(-5deg);
+      animation-delay: -4.6s;
+    }
+
+    .letter-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-decoration {
+      position: absolute;
+      z-index: 0;
+      width: clamp(24px, 4.5vw, 40px);
+      height: auto;
+      image-rendering: pixelated;
+      opacity: .8;
+      animation: flower-drift 5.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .decoration-rose {
+      width: clamp(26px, 5vw, 44px);
+      opacity: .84;
+    }
+
+    .decoration-heart {
+      width: clamp(22px, 3.8vw, 34px);
+      opacity: .92;
+      animation-name: heart-drift;
+    }
+
+    .decoration-sparkle {
+      width: clamp(18px, 3vw, 27px);
+      opacity: .9;
+      animation: sparkle-twinkle 3.2s ease-in-out infinite;
+    }
+
+    .decoration-one {
+      top: 8%;
+      left: 1.5%;
+      transform: rotate(-8deg);
+    }
+
+    .decoration-two {
+      top: 18%;
+      right: 1.5%;
+      transform: rotate(9deg);
+      animation-delay: -1.6s;
+    }
+
+    .decoration-three {
+      top: 28%;
+      left: 1.5%;
+      transform: rotate(-7deg);
+      animation-delay: -3.2s;
+    }
+
+    .decoration-four {
+      top: 38%;
+      right: 1.5%;
+      transform: rotate(7deg);
+      animation-delay: -2.4s;
+    }
+
+    .decoration-five {
+      top: 48%;
+      left: 1.5%;
+      transform: rotate(6deg);
+      animation-delay: -4s;
+    }
+
+    .decoration-six {
+      top: 58%;
+      right: 1.5%;
+      transform: rotate(-8deg);
+      animation-delay: -3.1s;
+    }
+
+    .decoration-seven {
+      top: 68%;
+      left: 1.5%;
+      transform: rotate(8deg);
+      animation-delay: -2s;
+    }
+
+    .decoration-eight {
+      top: 78%;
+      right: 1.5%;
+      transform: rotate(-6deg);
+      animation-delay: -4.4s;
+    }
+
+    .decoration-nine {
+      top: 88%;
+      left: 1.5%;
+      transform: rotate(-5deg);
+      animation-delay: -1.2s;
+    }
+
+    .decoration-ten {
+      top: 96%;
+      right: 1.5%;
+      transform: rotate(7deg);
+      animation-delay: -3.6s;
+    }
+
+    .personal-letter .eyebrow,
+    .personal-letter h3,
+    .personal-letter .signature {
+      text-align: center;
+    }
+
+    .personal-letter p {
+      max-width: 700px;
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .footer {
+      padding: 1.5rem;
+      color: #806b87;
+      text-align: left;
+      font-family: Arial, sans-serif;
+      font-size: .78rem;
+      letter-spacing: .08em;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-10px) rotate(.6deg); }
+    }
+
+    @keyframes blush-breathe {
+      from { transform: translate(-50%, -50%) rotate(-7deg) scale(.96); }
+      to { transform: translate(-50%, -50%) rotate(-4deg) scale(1.04); }
+    }
+
+    @keyframes bow-sway {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-5px) rotate(1deg); }
+    }
+
+    @keyframes sparkle-twinkle {
+      0%, 100% { opacity: .55; scale: .88; }
+      50% { opacity: 1; scale: 1.12; }
+    }
+
+    @keyframes star-pulse {
+      0%, 100% { scale: .9; opacity: .72; }
+      50% { scale: 1.15; opacity: 1; }
+    }
+
+    @keyframes heart-drift {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -7px; }
+    }
+
+    @keyframes flower-drift {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -6px; }
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0s !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .intro-botanical {
+        opacity: .62;
+      }
+
+      .letter-botanical {
+        width: clamp(105px, 30vw, 145px);
+        opacity: .46;
+      }
+
+      .flower {
+        top: 57%;
+        width: clamp(52px, 16vw, 72px);
+      }
+
+      .flower-left {
+        left: .15rem;
+      }
+
+      .flower-right {
+        right: .15rem;
+      }
+
+      .flower-small {
+        display: none;
+      }
+
+      .heart-left {
+        top: 29%;
+        left: .4rem;
+      }
+
+      .heart-right {
+        right: .4rem;
+        bottom: 20%;
+      }
+
+      .heart-top {
+        display: none;
+      }
+
+    }
+  </style>
+</head>
+<body>
+  <div class="intro" id="intro" aria-label="Pantalla de bienvenida">
+    <img class="intro-floral intro-floral-left" src="assets/floral-border.svg" alt="" aria-hidden="true">
+    <img class="intro-floral intro-floral-right" src="assets/floral-border.svg" alt="" aria-hidden="true">
+    <img class="intro-botanical intro-botanical-left" src="assets/botanical-corner.png" alt="" aria-hidden="true">
+    <img class="intro-botanical intro-botanical-right" src="assets/botanical-corner.png" alt="" aria-hidden="true">
+    <div class="intro-content">
+      <img class="intro-bow" src="assets/pink-satin-bow.svg" alt="" aria-hidden="true">
+      <p class="intro-kicker">HOY ES TU DÍA</p>
+      <div class="intro-divider" aria-hidden="true"><span>✦</span></div>
+      <h1>Feliz<br>cumpleaños</h1>
+      <div class="intro-signature">
+        <p class="intro-name">Aylin <span aria-hidden="true">♡</span></p>
+        <img class="name-flourish" src="assets/name-flourish.svg" alt="" aria-hidden="true">
+      </div>
+      <button class="intro-button intro-icon-button" id="enterButton" type="button" aria-label="Leer lo que te escribí"><span class="intro-button-mark" aria-hidden="true">✦</span></button>
+      <div class="intro-divider" aria-hidden="true"><span>✦</span></div>
+    </div>
+    <span class="intro-sparkle intro-sparkle-one" aria-hidden="true">✦</span>
+    <span class="intro-sparkle intro-sparkle-two" aria-hidden="true">✦</span>
+    <span class="intro-sparkle intro-sparkle-three" aria-hidden="true">✦</span>
+  </div>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="pageTitle">
+      <img class="flower flower-left" src="assets/pixel-bouquet.png" alt="" aria-hidden="true">
+      <img class="flower flower-right" src="assets/pixel-bouquet.png" alt="" aria-hidden="true">
+      <img class="flower flower-small" src="assets/pixel-bouquet.png" alt="" aria-hidden="true">
+      <img class="pixel-heart heart-left" src="assets/pixel-heart.svg" alt="" aria-hidden="true">
+      <img class="pixel-heart heart-right" src="assets/pixel-heart.svg" alt="" aria-hidden="true">
+      <img class="pixel-heart heart-top" src="assets/pixel-heart.svg" alt="" aria-hidden="true">
+      <div class="hero-content">
+        <p class="eyebrow">Con mucho cariño</p>
+        <h2 id="pageTitle">¡Feliz<br>cumpleaños!</h2>
+        <div class="letter-wrap" id="letterWrap">
+          <button class="letter" id="letterButton" type="button" aria-expanded="false" aria-controls="inside">
+            <span class="letter-content">
+              <span class="seal" aria-hidden="true">✦</span>
+              <strong>Para ti</strong>
+              <small>ABRE TU CARTA</small>
+            </span>
+          </button>
+        </div>
+        <p class="letter-hint" id="letterHint">Haz clic en la carta</p>
+      </div>
+    </section>
+
+    <section class="inside" id="inside" aria-label="La sorpresa">
+      <div class="letter-paper-stack">
+        <article class="message-card personal-letter">
+          <img class="letter-botanical letter-botanical-top" src="assets/botanical-corner.png" alt="" aria-hidden="true">
+          <img class="letter-botanical letter-botanical-bottom" src="assets/botanical-corner.png" alt="" aria-hidden="true">
+          <img class="letter-mascot mascot-two" src="assets/pixel-ghost.svg" alt="" aria-hidden="true">
+          <img class="letter-mascot mascot-three" src="assets/pixel-cupcake.svg" alt="" aria-hidden="true">
+          <img class="letter-mascot mascot-five" src="assets/pixel-ghost.svg" alt="" aria-hidden="true">
+          <img class="letter-mascot mascot-six" src="assets/pixel-cupcake.svg" alt="" aria-hidden="true">
+          <img class="letter-mascot mascot-seven" src="assets/pixel-cupcake-lavender.svg" alt="" aria-hidden="true">
+          <img class="letter-mascot mascot-eight" src="assets/pixel-cupcake-strawberry.svg" alt="" aria-hidden="true">
+          <img class="letter-mascot mascot-nine" src="assets/pixel-cupcake-blueberry.svg" alt="" aria-hidden="true">
+          <img class="letter-mascot mascot-ten" src="assets/pixel-cupcake-vanilla.svg" alt="" aria-hidden="true">
+          <img class="letter-mascot mascot-eleven" src="assets/pixel-cupcake.svg" alt="" aria-hidden="true">
+          <img class="letter-mascot mascot-twelve" src="assets/pixel-cupcake-lavender.svg" alt="" aria-hidden="true">
+          <img class="letter-mascot mascot-thirteen" src="assets/pixel-cupcake-strawberry.svg" alt="" aria-hidden="true">
+          <img class="letter-mascot mascot-fourteen" src="assets/pixel-cupcake-blueberry.svg" alt="" aria-hidden="true">
+          <img class="letter-mascot mascot-fifteen" src="assets/pixel-cupcake-vanilla.svg" alt="" aria-hidden="true">
+          <img class="letter-mascot mascot-sixteen" src="assets/pixel-cupcake.svg" alt="" aria-hidden="true">
+          <img class="letter-mascot mascot-seventeen" src="assets/pixel-cupcake-lavender.svg" alt="" aria-hidden="true">
+          <img class="letter-mascot mascot-eighteen" src="assets/pixel-cupcake-strawberry.svg" alt="" aria-hidden="true">
+          <img class="letter-decoration decoration-rose decoration-one" src="assets/pixel-rose.svg" alt="" aria-hidden="true">
+          <img class="letter-decoration decoration-heart decoration-two" src="assets/pixel-heart.svg" alt="" aria-hidden="true">
+          <img class="letter-decoration decoration-three" src="assets/pixel-daisy.svg" alt="" aria-hidden="true">
+          <img class="letter-decoration decoration-four" src="assets/pixel-violet.svg" alt="" aria-hidden="true">
+          <img class="letter-decoration decoration-sparkle decoration-five" src="assets/pixel-sparkle.svg" alt="" aria-hidden="true">
+          <img class="letter-decoration decoration-rose decoration-six" src="assets/pixel-rose.svg" alt="" aria-hidden="true">
+          <img class="letter-decoration decoration-heart decoration-seven" src="assets/pixel-heart.svg" alt="" aria-hidden="true">
+          <img class="letter-decoration decoration-eight" src="assets/pixel-daisy.svg" alt="" aria-hidden="true">
+          <img class="letter-decoration decoration-nine" src="assets/pixel-violet.svg" alt="" aria-hidden="true">
+          <img class="letter-decoration decoration-sparkle decoration-ten" src="assets/pixel-sparkle.svg" alt="" aria-hidden="true">
+          <div class="letter-copy">
+            <p class="eyebrow">Una carta para ti</p>
+            <h3>Feliz cumpleaños</h3>
+            <p>Espero de verdad que hoy la pases muy bien y que te encuentres bien.</p>
+            <p>No sé exactamente cómo te esté yendo ahorita, si estás pasando por buenos días o días complicados, pero quería aprovechar esta fecha especial para escribirte esto.</p>
+            <p>Eres una buena persona a pesar de todo, y ya estás por cerrar una etapa muy importante de tu vida que es la escuela. A lo mejor has aprendido varias cosas en este tiempo, como a lo mejor no. Me estoy basando en suposiciones porque perdí la comunicación contigo, pero como bien sabes, en su momento te conté cosas muy personales y tú también lo hiciste conmigo; y en base a tus acciones y reacciones he deducido varias cosas, ajksdasjda, cosas en las que me di cuenta de que también pasabas casi por lo mismo que yo...</p>
+            <p>A lo mejor ahorita estés tranquila o más estable. Igual no es que yo te haya resuelto la vida, jajaja, pero al menos sé que en su momento supiste escucharme, y eso siempre lo voy a valorar.</p>
+            <p>Hoy, en tu cumpleaños, mira a tu alrededor y valora a quienes están contigo, porque el amor y el cariño verdadero sí existen... Mira a tu mugroso gato, jajaja, o a tus perritos, a tus amistades (tanto hombres como mujeres), aunque de aquí en un tiempo quizá se distancien un poco porque ya será tu último año en la escuela y cada quien tomará su rumbo. También piensa en tu familia: en tus padres, en tu mamá, en tus tías y en las personas que te quieren; sé que a veces las relaciones en casa o con la familia no son fáciles, pero de verdad espero de todo corazón que todo mejore para ti en ese aspecto y que encuentres mucha paz con ellos.</p>
+            <p><strong>Sé que pasaste por muchas cosas anteriormente; tantas cosas, tantas ideas dándote vueltas en la cabeza... De verdad, perdón si en algún momento fallé o no estuve ahí como debí, pero espero sinceramente que todo eso mejore para ti.</strong></p>
+            <p>Igual pienso que, si en algún momento necesitas hablar con alguien o desahogarte, tienes una opción más a quien acudir (a mí), si fuese el caso.</p>
+            <p>La última vez creo que me pediste o te di un consejo para tu relación, creo... No te sientas mal con tu cuerpo; no es tanto el tema físico, sino la actitud y la vibra de alguien, digamos que la "esencia de una persona", y tu esencia, desde mi punto de vista, siempre fue demasiado agradable, jajaja.</p>
+            <p>Capaz hoy en día hayas cambiado tu actitud o tus reacciones, o capaz a veces te atormentes con ideas negativas sobre tus cosas, como relaciones, amistades o problemas en casa, pero todo es parte de crecer y mejorar, supongo. Eso sí: hay que saber pedir perdón cuando uno se equivoca, pero nunca cuando no has hecho nada malo...</p>
+            <p>No te olvides de cuidarte, bañarte y comer bien, asdkasd. Si algún día te preocupa tu físico, siempre hay formas sanas de mejorar, y si es por el agotamiento de tus pensamientos, date un respiro... asjkdasdj, a lo mejor no lo sabes, kajsdjkas, pero antes, mucho más antes, cuando me decías que estabas mal, askdas, siempre pensaba en hacerte reír o molestarte un rato para que se te pasara el bajón, aksdajsdasdj.</p>
+            <p>Bueno, a lo mejor no terminamos en los mejores términos; supongo que sigues con esa persona, jajaja, y está bien, porque si tú estás bien y feliz, eso es lo que importa, jajaja.</p>
+            <p class="signature">De nuevo, ¡muy feliz cumpleaños! Espero que te vaya súper bien en todo lo que viene, que se solucionen tus cosas, que te cuides mucho y que todo salga bien en tu entorno. ✦</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">De parte de rusbell</footer>
+  </main>
+
+  <script>
+    const intro = document.getElementById("intro");
+    const enterButton = document.getElementById("enterButton");
+    const letterButton = document.getElementById("letterButton");
+    const letterWrap = document.getElementById("letterWrap");
+    const hero = document.querySelector(".hero");
+    const inside = document.getElementById("inside");
+    const letterHint = document.getElementById("letterHint");
+
+    enterButton.addEventListener("click", () => {
+      intro.classList.add("is-opening");
+    });
+
+    letterButton.addEventListener("click", () => {
+      hero.classList.add("is-letter-open");
+      letterWrap.classList.add("is-open");
+      letterButton.setAttribute("aria-expanded", "true");
+      letterHint.hidden = true;
+      inside.classList.add("is-visible");
+    });
+  </script>
+</body>
+</html>
